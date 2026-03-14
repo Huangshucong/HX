@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸿兴纺织 - 商品管理</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🧵</span>
+                <span class="logo-text">鸿兴纺织</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item active">
+                    <span class="nav-icon">📦</span>
+                    <span>商品管理</span>
+                </a>
+                <a href="orders.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span>订单管理</span>
+                </a>
+                <a href="buyershow.html" class="nav-item">
+                    <span class="nav-icon">⭐</span>
+                    <span>买家秀管理</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <span id="adminUser">admin</span>
+                <button onclick="logout()" class="logout-btn">退出</button>
+            </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1>商品管理</h1>
+                <button class="btn btn-primary" onclick="openAddModal()">
+                    <span>+</span> 添加商品
+                </button>
+            </header>
+
+            <!-- 统计卡片 -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalProducts">0</div>
+                    <div class="stat-label">商品总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="hotProducts">0</div>
+                    <div class="stat-label">热销商品</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="lowStock">0</div>
+                    <div class="stat-label">库存不足</div>
+                </div>
+            </div>
+
+            <!-- 商品列表 -->
+            <div class="data-table-container">
+                <div class="table-header">
+                    <h3>商品列表</h3>
+                    <div class="table-actions">
+                        <input type="text" id="searchInput" placeholder="搜索商品名称..." class="search-input">
+                        <button class="btn btn-secondary" onclick="loadProducts()">刷新</button>
+                    </div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>商品图片</th>
+                            <th>商品名称</th>
+                            <th>价格</th>
+                            <th>库存</th>
+                            <th>热销</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <!-- 动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- 添加/编辑商品弹窗 -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加商品</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>商品名称 <span class="required">*</span></label>
+                    <input type="text" id="productName" required placeholder="如：法兰绒面料">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>价格 <span class="required">*</span></label>
+                        <input type="number" id="productPrice" step="0.01" min="0" required placeholder="59.90">
+                    </div>
+                    <div class="form-group">
+                        <label>库存 <span class="required">*</span></label>
+                        <input type="number" id="productStock" min="0" required placeholder="100">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>商品图片 URL</label>
+                    <input type="text" id="productImage" placeholder="https://example.com/image.jpg（可选）">
+                </div>
+                <div class="form-group">
+                    <label>商品描述</label>
+                    <textarea id="productDesc" rows="3" placeholder="商品详细描述..."></textarea>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="productIsHot">
+                        <span>设为热销商品（首页展示）</span>
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 删除确认弹窗 -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h3>确认删除</h3>
+                <button class="close-btn" onclick="closeDeleteModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>确定要删除商品 <strong id="deleteProductName"></strong> 吗？</p>
+                <p class="text-muted">此操作不可恢复</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">取消</button>
+                <button class="btn btn-danger" onclick="confirmDelete()">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+    <script>
+        // 页面加载
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLogin();
+            loadProducts();
+            document.getElementById('adminUser').textContent = sessionStorage.getItem('adminUser') || 'admin';
+        });
+
+        // 检查登录状态
+        function checkLogin() {
+            if (!sessionStorage.getItem('adminLoggedIn')) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // 退出登录
+        function logout() {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUser');
+            window.location.href = 'login.html';
+        }
+
+        // 加载商品列表
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/product/list');
+                const data = await response.json();
+                
+                if (data.success) {
+                    renderProductTable(data.data);
+                    updateStats(data.data);
+                }
+            } catch (error) {
+                console.error('加载商品失败:', error);
+                showNotification('加载失败，请检查网络连接', 'error');
+            }
+        }
+
+        // 渲染商品表格
+        function renderProductTable(products) {
+            const tbody = document.getElementById('productTableBody');
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            const filteredProducts = products.filter(p => 
+                p.name.toLowerCase().includes(searchTerm)
+            );
+            
+            if (filteredProducts.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">暂无商品数据</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = filteredProducts.map(product => `
+                <tr>
+                    <td>${product.id}</td>
+                    <td>
+                        <img src="${product.image !== '#' ? product.image : 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2260%22 height=%2260%22><rect fill=%22%23f0f0f0%22 width=%2260%22 height=%2260%22/><text fill=%22%23999%22 x=%2250%%22 y=%2250%%22 text-anchor=%22middle%22 dy=%22.3em%22>暂无图片</text></svg>'}" 
+                             alt="${product.name}" class="product-thumb">
+                    </td>
+                    <td>${product.name}</td>
+                    <td class="price">¥${parseFloat(product.price).toFixed(2)}</td>
+                    <td>
+                        <span class="stock-badge ${product.stock < 10 ? 'stock-low' : ''}">${product.stock}</span>
+                    </td>
+                    <td>
+                        ${product.isHot ? '<span class="badge badge-hot">热销</span>' : '<span class="badge">普通</span>'}
+                    </td>
+                    <td>${new Date(product.createdAt).toLocaleDateString()}</td>
+                    <td>
+                        <button class="btn-icon" onclick="editProduct(${product.id})" title="编辑">✏️</button>
+                        <button class="btn-icon" onclick="deleteProduct(${product.id}, '${product.name}')" title="删除">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // 更新统计
+        function updateStats(products) {
+            document.getElementById('totalProducts').textContent = products.length;
+            document.getElementById('hotProducts').textContent = products.filter(p => p.isHot).length;
+            document.getElementById('lowStock').textContent = products.filter(p => p.stock < 10).length;
+        }
+
+        // 搜索功能
+        document.getElementById('searchInput').addEventListener('input', function() {
+            loadProducts();
+        });
+
+        // 打开添加弹窗
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = '添加商品';
+            document.getElementById('productForm').reset();
+            document.getElementById('productId').value = '';
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        // 编辑商品
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`/api/product/detail?id=${id}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const product = data.data;
+                    document.getElementById('modalTitle').textContent = '编辑商品';
+                    document.getElementById('productId').value = product.id;
+                    document.getElementById('productName').value = product.name;
+                    document.getElementById('productPrice').value = product.price;
+                    document.getElementById('productStock').value = product.stock;
+                    document.getElementById('productImage').value = product.image === '#' ? '' : product.image;
+                    document.getElementById('productDesc').value = product.description || '';
+                    document.getElementById('productIsHot').checked = product.isHot;
+                    document.getElementById('productModal').style.display = 'flex';
+                }
+            } catch (error) {
+                showNotification('获取商品信息失败', 'error');
+            }
+        }
+
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // 表单提交
+        document.getElementById('productForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const productId = document.getElementById('productId').value;
+            const productData = {
+                name: document.getElementById('productName').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                stock: parseInt(document.getElementById('productStock').value),
+                image: document.getElementById('productImage').value || '#',
+                description: document.getElementById('productDesc').value,
+                isHot: document.getElementById('productIsHot').checked ? 1 : 0
+            };
+            
+            try {
+                const url = productId ? `/api/product/update?id=${productId}` : '/api/product/add';
+                const method = productId ? 'PUT' : 'POST';
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(productData)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification(productId ? '商品更新成功' : '商品添加成功', 'success');
+                    closeModal();
+                    loadProducts();
+                } else {
+                    showNotification(data.message || '操作失败', 'error');
+                }
+            } catch (error) {
+                showNotification('网络错误，请重试', 'error');
+            }
+        });
+
+        // 删除商品
+        let deleteId = null;
+        function deleteProduct(id, name) {
+            deleteId = id;
+            document.getElementById('deleteProductName').textContent = name;
+            document.getElementById('deleteModal').style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').style.display = 'none';
+            deleteId = null;
+        }
+
+        async function confirmDelete() {
+            if (!deleteId) return;
+            
+            try {
+                const response = await fetch(`/api/product/delete?id=${deleteId}`, {
+                    method: 'DELETE'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('商品删除成功', 'success');
+                    closeDeleteModal();
+                    loadProducts();
+                } else {
+                    showNotification(data.message || '删除失败', 'error');
+                }
+            } catch (error) {
+                showNotification('网络错误，请重试', 'error');
+            }
+        }
+
+        // 点击弹窗外部关闭
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

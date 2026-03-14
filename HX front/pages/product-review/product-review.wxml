@@ -1,0 +1,47 @@
+<!-- 产品评价页面 -->
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">产品评价</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 评价列表 -->
+  <view class="review-section">
+    <view class="section-header">
+      <text class="section-title">全部评价</text>
+    </view>
+    <view class="review-list">
+      <view class="review-item" wx:for="{{reviews}}" wx:key="id" bindtap="goToBuyerShowDetail" data-id="{{item.id}}">
+        <view class="review-avatar">
+          <image src="{{item.userAvatar && item.userAvatar !== '#' ? item.userAvatar : '/images/avatar-default.png'}}" mode="aspectFill"></image>
+        </view>
+        <view class="review-image">
+          <image src="{{item.image}}" mode="aspectFill"></image>
+        </view>
+        <view class="review-info">
+          <view class="review-header">
+            <text class="review-name">{{item.userName}}</text>
+            <text class="review-rating">⭐⭐⭐⭐⭐</text>
+          </view>
+          <text class="review-content">{{item.comment}}</text>
+          <text class="review-product">{{item.productName}}</text>
+          <text class="review-time">{{item.createdAt}}</text>
+        </view>
+      </view>
+      <view wx:if="{{reviews.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无评价</text>
+      </view>
+    </view>
+  </view>
+</view>

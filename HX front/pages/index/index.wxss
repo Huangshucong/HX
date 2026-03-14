@@ -1,0 +1,477 @@
+/* 首页样式 */
+
+/* 页面容器 */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    padding-bottom: 100rpx;
+  }
+  
+  /* 顶部导航栏 */
+  .navbar {
+    background-color: var(--card-background);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-sm);
+    /* 移除吸顶效果，作为普通页面元素参与滚动 */
+    position: relative;
+    z-index: 100;
+  }
+  
+  .logo {
+    text-align: center;
+  }
+  
+  .logo-text {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+  }
+  
+  .logo-slogan {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    display: block;
+    margin-top: var(--spacing-xs);
+  }
+  
+  /* 轮播图区域 */
+  .banner-section {
+    position: relative;
+    margin: 0 var(--spacing-md) var(--spacing-md);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  
+  .banner {
+    height: 400rpx;
+  }
+  
+  .banner-item {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+  }
+  
+  .banner-item image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .banner-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--spacing-lg);
+    background: linear-gradient(transparent, rgba(255, 255, 255, 0.9));
+    color: #000000;
+  }
+  
+  .banner-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--spacing-xs);
+    display: block;
+  }
+  
+  .banner-subtitle {
+    font-size: var(--font-size-base);
+    opacity: 0.9;
+    margin-bottom: var(--spacing-md);
+    display: block;
+  }
+  
+  .banner-button {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: #000000;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .banner-button:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2rpx);
+  }
+  
+  /* 特色功能区域 */
+  .features-section {
+    padding: 0 var(--spacing-md);
+  }
+  
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    background-color: #fff5f5;
+    border: 3rpx solid #ff9999;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: 0 4rpx 12rpx rgba(255, 153, 153, 0.3);
+  }
+  
+  .feature-item {
+    background-color: #ffcccc;
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+  
+  .feature-item:hover {
+    transform: translateY(-4rpx);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .feature-icon {
+    font-size: 60rpx;
+    margin-bottom: var(--spacing-sm);
+    display: block;
+  }
+  
+  .feature-title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    display: block;
+  }
+  
+  .feature-desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    display: block;
+  }
+  
+  /* 产品区域 */
+  .products-section {
+    padding: 0 var(--spacing-md);
+  }
+  
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .section-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  .view-all {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: var(--font-size-sm);
+  }
+  
+  .arrow {
+    margin-left: var(--spacing-xs);
+    font-size: var(--font-size-xs);
+  }
+  
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+  
+  .product-item {
+    background-color: var(--card-background);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+  
+  .product-item:hover {
+    transform: translateY(-4rpx);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .product-image {
+    position: relative;
+    height: 250rpx;
+    overflow: hidden;
+  }
+  
+  .product-image image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .product-item:hover .product-image image {
+    transform: scale(1.05);
+  }
+  
+  .product-badge {
+    position: absolute;
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+    background-color: var(--primary-color);
+    color: #000000;
+    padding: 4rpx 12rpx;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+  }
+  
+  .product-info {
+    padding: var(--spacing-md);
+  }
+  
+  .product-name {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    display: block;
+    line-height: 1.4;
+    height: 70rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  .product-price {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-xs);
+    display: block;
+  }
+  
+  .product-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+  
+  .product-tag {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    background-color: var(--background-color);
+    padding: 2rpx 8rpx;
+    border-radius: var(--radius-sm);
+  }
+  
+  /* 买家秀区域 */
+  .buyer-show-section {
+    padding: 0 var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+  }
+  
+  .buyer-show-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    padding-bottom: var(--spacing-xl);
+  }
+  
+  .buyer-show-item {
+    background-color: var(--card-background);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+  }
+  
+  .buyer-show-item:hover {
+    transform: translateY(-2rpx);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .buyer-show-image {
+    width: 100%;
+    height: 200rpx;
+    object-fit: cover;
+  }
+  
+  .buyer-show-info {
+    padding: var(--spacing-md);
+  }
+  
+  .buyer-show-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .buyer-show-user {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+  
+  .buyer-show-avatar {
+    width: 40rpx;
+    height: 40rpx;
+    border-radius: 50%;
+    margin-right: var(--spacing-xs);
+  }
+  
+  .buyer-show-name {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  
+  .buyer-show-rating {
+    font-size: var(--font-size-xs);
+    color: var(--warning-color);
+    flex-shrink: 0;
+  }
+  
+  .buyer-show-comment {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.4;
+    min-height: 80rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+  
+  .buyer-show-product {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+    display: block;
+    margin-top: var(--spacing-xs);
+    min-height: 30rpx;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding-bottom: var(--spacing-xs);
+  }
+  
+  /* 纺织主题装饰 */
+  .textile-decoration-section {
+    padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-lg);
+    margin-top: var(--spacing-xl);
+  }
+  
+  .textile-pattern-card {
+    background: linear-gradient(135deg, #f8f9fa, #ffffff);
+    border: 1rpx solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  
+  .textile-pattern-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200rpx;
+    height: 200rpx;
+    background-image: 
+      linear-gradient(45deg, rgba(255, 102, 0, 0.1) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 102, 0, 0.1) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255, 102, 0, 0.1) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255, 102, 0, 0.1) 75%);
+    background-size: 40rpx 40rpx;
+    background-position: 0 0, 0 20rpx, 20rpx -20rpx, -20rpx 0px;
+    opacity: 0.3;
+  }
+  
+  .textile-pattern-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+  
+  .textile-pattern-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    display: block;
+  }
+  
+  .textile-pattern-desc {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+    display: block;
+    line-height: 1.4;
+  }
+  
+  .textile-pattern-button {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background-color: var(--primary-color);
+    color: #000000;
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .textile-pattern-button:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-2rpx);
+  }
+  
+  /* 动画效果 */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  .slide-in {
+    animation: slideIn 0.5s ease-out;
+  }
+  
+  /* 响应式调整 */
+  @media (max-width: 375px) {
+    .banner {
+      height: 300rpx;
+    }
+    
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .buyer-show-list {
+      grid-template-columns: 1fr;
+    }
+    
+    .buyer-show-image {
+      height: 200rpx;
+    }
+  }
+  
+  /* 底部导航栏文字调整 */
+  .tab-bar-item {
+    font-size: 24rpx;
+    text-align: center;
+  }
+  
+  .tab-bar-item .wx-tab-bar-item__text {
+    font-size: 24rpx !important;
+  }

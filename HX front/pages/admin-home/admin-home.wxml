@@ -1,0 +1,69 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left"></view>
+    <view class="nav-title">管理中心</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 欢迎信息 -->
+  <view class="welcome-section">
+    <text class="welcome-text">欢迎使用鸿兴纺织管理系统</text>
+    <text class="welcome-subtext">请选择您要管理的功能模块</text>
+  </view>
+
+  <!-- 功能卡片 -->
+  <view class="function-grid">
+    <!-- 订单管理 -->
+    <view class="function-card" bindtap="goToOrderManage">
+      <view class="card-icon order-icon">📋</view>
+      <text class="card-title">订单管理</text>
+      <text class="card-desc">处理订单、发货管理等</text>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <!-- 商品管理 -->
+    <view class="function-card" bindtap="goToProductManage">
+      <view class="card-icon product-icon">📦</view>
+      <text class="card-title">商品管理</text>
+      <text class="card-desc">管理商品信息、库存等</text>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <!-- 买家秀管理 -->
+    <view class="function-card" bindtap="goToBuyerShowManage">
+      <view class="card-icon show-icon">📸</view>
+      <text class="card-title">买家秀管理</text>
+      <text class="card-desc">管理用户评价和买家秀</text>
+      <view class="card-arrow">→</view>
+    </view>
+
+    <!-- 消息管理 -->
+    <view class="function-card" bindtap="goToMessageManage">
+      <view class="card-icon message-icon">💬</view>
+      <text class="card-title">消息管理</text>
+      <text class="card-desc">查看和回复用户消息</text>
+      <view class="card-arrow">→</view>
+      <view class="badge" wx:if="{{unreadCount > 0}}">{{unreadCount}}</view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-section">
+    <view class="stat-item">
+      <text class="stat-value">{{productCount}}</text>
+      <text class="stat-label">商品总数</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{buyerShowCount}}</text>
+      <text class="stat-label">买家秀</text>
+    </view>
+    <view class="stat-item">
+      <text class="stat-value">{{messageCount}}</text>
+      <text class="stat-label">消息总数</text>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <button class="logout-btn" bindtap="logout">退出登录</button>
+</view>

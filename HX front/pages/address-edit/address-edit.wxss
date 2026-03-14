@@ -1,0 +1,163 @@
+/* 地址编辑页面样式 */
+
+/* 固定返回按钮 */
+.fixed-back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0) + 60rpx);
+  left: 10rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 9999;
+  backdrop-filter: none;
+}
+
+.fixed-back-btn .back-icon {
+  font-size: 80rpx;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+/* 导航栏 */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  height: 88rpx;
+  padding: 0 32rpx;
+  background: #ffffff;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 100;
+  margin-top: 100rpx;
+}
+
+.nav-left {
+  display: none;
+}
+
+.nav-back {
+  font-size: 48rpx;
+  color: #333333;
+  line-height: 88rpx;
+}
+
+.nav-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333333;
+  flex: 1;
+  text-align: center;
+  margin: 0 80rpx;
+}
+
+.nav-right {
+  display: none;
+}
+
+/* 底部保存按钮 */
+.bottom-button {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background: #ffffff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+  z-index: 999;
+}
+
+.save-button {
+  width: 100%;
+  height: 90rpx;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 45rpx;
+  border: none;
+  box-shadow: 0 4rpx 20rpx rgba(255, 107, 107, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.save-button::after {
+  border: none;
+}
+
+/* 表单容器 */
+.form-container {
+  padding: 24rpx;
+  padding-bottom: 140rpx;
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.form-label {
+  font-size: 32rpx;
+  color: #333;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.form-input {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+  padding: 8rpx 0;
+}
+
+.form-textarea {
+  flex: 1;
+  font-size: 32rpx;
+  color: #333;
+  min-height: 120rpx;
+  padding: 8rpx 0;
+  resize: none;
+}
+
+/* 复选框项 */
+.checkbox-item {
+  justify-content: space-between;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-inner {
+  width: 48rpx;
+  height: 48rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.checkbox-icon {
+  color: white;
+  font-size: 32rpx;
+  font-weight: bold;
+}

@@ -1,0 +1,41 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">商品管理</view>
+    <view class="nav-right">
+      <text class="logout-text" bindtap="logout">退出</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <view class="product-list" wx:if="{{products.length > 0}}">
+    <view class="product-item" wx:for="{{products}}" wx:key="id">
+      <view class="product-image-wrapper">
+        <image src="{{item.image}}" mode="aspectFill" class="product-image"></image>
+        <view class="hot-badge" wx:if="{{item.isHot}}">热门</view>
+      </view>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <view class="product-details">
+          <text class="product-price">¥{{item.price}}</text>
+          <text class="product-stock">库存: {{item.stock}}</text>
+        </view>
+        <text class="product-desc">{{item.description}}</text>
+        <view class="product-actions">
+          <button class="btn btn-sm btn-outline" bindtap="editProduct" data-id="{{item.id}}">编辑</button>
+          <button class="btn btn-sm btn-danger" bindtap="deleteProduct" data-id="{{item.id}}">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📦</text>
+    <text class="empty-text">暂无商品</text>
+    <button class="btn btn-primary" bindtap="addProduct">添加商品</button>
+  </view>
+</view>

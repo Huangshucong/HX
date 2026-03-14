@@ -1,0 +1,58 @@
+<!-- 买家秀详情页面 -->
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">买家评价</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 评价详情 -->
+  <view wx:if="{{review}}" class="review-detail">
+    <!-- 用户信息 -->
+    <view class="user-info">
+      <view class="user-avatar">
+        <image src="{{review.userAvatar && review.userAvatar !== '#' ? review.userAvatar : '/images/avatar-default.png'}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-details">
+        <text class="user-name">{{review.userName}}</text>
+        <text class="user-rating">⭐⭐⭐⭐⭐</text>
+      </view>
+    </view>
+
+    <!-- 评价内容 -->
+    <view class="review-content">
+      <text class="review-text">{{review.comment}}</text>
+    </view>
+
+    <!-- 评价图片 -->
+    <view class="review-images">
+      <image src="{{review.image}}" mode="aspectFill" class="review-image"></image>
+    </view>
+
+    <!-- 产品信息 -->
+    <view class="product-info">
+      <text class="product-label">相关产品</text>
+      <text class="product-name">{{review.productName}}</text>
+    </view>
+
+    <!-- 评价时间 -->
+    <view class="review-time">
+      <text class="time-text">评价时间：{{review.createdAt}}</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:else class="loading">
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,48 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+      <text class="back-text">返回</text>
+    </view>
+    <view class="nav-title">管理员登录</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <view class="logo-section">
+      <image src="/images/logo.jpg" class="logo"></image>
+      <text class="app-name">鸿兴纺织管理系统</text>
+    </view>
+
+    <!-- 管理员账号输入 -->
+    <view class="form-group">
+      <text class="label">管理员账号</text>
+      <input 
+        class="input" 
+        placeholder="请输入管理员账号" 
+        bindinput="onAccountInput" 
+        value="{{account}}"
+      ></input>
+    </view>
+
+    <!-- 管理员密码输入 -->
+    <view class="form-group">
+      <text class="label">管理员密码</text>
+      <input 
+        class="input" 
+        type="password" 
+        placeholder="请输入管理员密码" 
+        bindinput="onPasswordInput" 
+        value="{{password}}"
+        password="{{showPassword}}"
+      ></input>
+      <view class="password-toggle" bindtap="togglePassword">
+        <text class="toggle-icon">{{showPassword ? '👁️' : '👁️‍🗨️'}}</text>
+      </view>
+    </view>
+
+    <button class="btn btn-primary login-btn" bindtap="login">登录</button>
+  </view>
+</view>

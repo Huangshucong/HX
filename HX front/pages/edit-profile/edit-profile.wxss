@@ -1,0 +1,157 @@
+/* 修改个人信息页面样式 */
+
+/* 固定返回按钮 */
+.fixed-back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0) + 60rpx);
+  left: 10rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 9999;
+  backdrop-filter: none;
+}
+
+.fixed-back-btn .back-icon {
+  font-size: 80rpx;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+/* 页面容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 100rpx;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background-color: var(--card-background);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-top: 100rpx;
+}
+
+.nav-left, .nav-right {
+  display: none;
+}
+
+.back-icon {
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.nav-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* 个人信息表单 */
+.profile-form {
+  background-color: var(--card-background);
+  margin: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* 表单项 */
+.form-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) 0;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.form-item:last-child {
+  border-bottom: none;
+}
+
+.label {
+  width: 120rpx;
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+  margin-right: var(--spacing-md);
+}
+
+/* 头像区域 */
+.avatar-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: var(--spacing-md);
+  border: 2rpx solid var(--border-color);
+}
+
+.change-text {
+  font-size: var(--font-size-sm);
+  color: var(--primary-color);
+}
+
+/* 输入框 */
+.input {
+  flex: 1;
+  padding: var(--spacing-sm);
+  font-size: var(--font-size-base);
+  color: var(--text-primary);
+  border: none;
+  outline: none;
+  text-align: right;
+}
+
+/* 保存按钮 */
+.save-btn {
+  width: 100%;
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-md);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #000000;
+  border-radius: var(--radius-lg);
+  border: none;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.save-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2rpx);
+  box-shadow: var(--shadow-lg);
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .profile-form {
+    padding: var(--spacing-md);
+  }
+  
+  .avatar {
+    width: 80rpx;
+    height: 80rpx;
+  }
+  
+  .label {
+    width: 100rpx;
+  }
+}

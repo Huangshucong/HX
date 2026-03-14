@@ -1,0 +1,63 @@
+<view class="container">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">我的订单</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-icon" bindtap="refreshList">🔄</text>
+    </view>
+  </view>
+
+  <!-- 订单状态筛选 -->
+  <view class="status-filter">
+    <view class="filter-item {{activeStatus === 'all' ? 'active' : ''}}" bindtap="selectStatus" data-status="all">全部</view>
+    <view class="filter-item {{activeStatus === 'pending' ? 'active' : ''}}" bindtap="selectStatus" data-status="pending">待付款</view>
+    <view class="filter-item {{activeStatus === 'paid' ? 'active' : ''}}" bindtap="selectStatus" data-status="paid">待发货</view>
+    <view class="filter-item {{activeStatus === 'shipped' ? 'active' : ''}}" bindtap="selectStatus" data-status="shipped">待收货</view>
+    <view class="filter-item {{activeStatus === 'completed' ? 'active' : ''}}" bindtap="selectStatus" data-status="completed">已完成</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+    <view class="order-item card" wx:for="{{filteredOrders}}" wx:key="{{item.id}}">
+      <view class="order-header">
+        <text class="order-id">订单号: {{item.id}}</text>
+        <text class="order-status {{item.statusClass}}">{{item.status}}</text>
+      </view>
+      <view class="order-content">
+        <image src="{{item.productImage}}" mode="aspectFill" class="product-image"></image>
+        <view class="product-info">
+          <text class="order-product">{{item.productName}}</text>
+          <text class="order-quantity">数量: {{item.quantity}}米</text>
+          <text class="order-price">金额: ¥{{item.price}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="order-time">{{item.time}}</text>
+        <view class="order-actions">
+          <view class="action-btn btn-outline" catchtap="viewOrderDetail" data-id="{{item.id}}">查看详情</view>
+          <view class="action-btn btn-primary" catchtap="payOrder" data-id="{{item.id}}" wx:if="{{item.status === '待付款' || item.status === '待支付'}}">立即支付</view>
+          <view class="action-btn btn-outline" catchtap="confirmReceipt" data-id="{{item.id}}" wx:if="{{item.status === '待收货'}}">确认收货</view>
+          <view class="action-btn btn-primary" catchtap="goToReview" data-id="{{item.id}}" data-productid="{{item.productId}}" wx:if="{{item.status === '已完成' && !item.isReviewed}}">评价</view>
+          <view class="action-btn btn-outline" catchtap="goToProductReview" data-id="{{item.id}}" data-productid="{{item.productId}}" wx:if="{{item.status === '已完成' && item.isReviewed}}">查看评价</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空订单 -->
+  <view class="empty-order" wx:else>
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单</text>
+    <button class="btn btn-primary" bindtap="goToProduct">去选购商品</button>
+  </view>
+</view>

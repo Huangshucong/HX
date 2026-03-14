@@ -1,0 +1,243 @@
+/* 购物车页面样式 */
+
+/* 固定返回按钮 */
+.fixed-back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0) + 60rpx);
+  left: 10rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 9999;
+  backdrop-filter: none;
+}
+
+.fixed-back-btn .back-icon {
+  font-size: 80rpx;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+/* 页面容器 */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--background-color);
+  padding-bottom: 100rpx;
+}
+
+/* 顶部导航栏 */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  background-color: var(--card-background);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-top: 100rpx;
+}
+
+.nav-left {
+  display: none;
+}
+
+.nav-right {
+  display: none;
+}
+
+.back-icon {
+  font-size: var(--font-size-xl);
+  color: var(--text-primary);
+}
+
+.nav-center {
+  flex: 1;
+  text-align: center;
+}
+
+.nav-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.nav-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* 购物车列表 */
+.cart-list {
+  padding: var(--spacing-md);
+}
+
+.cart-item {
+  display: flex;
+  background-color: var(--card-background);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  box-shadow: var(--shadow-sm);
+  align-items: flex-start;
+}
+
+.cart-item-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: var(--radius-md);
+  margin-right: var(--spacing-md);
+  object-fit: cover;
+}
+
+.cart-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.cart-item-name {
+  font-size: var(--font-size-base);
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.cart-item-price {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.cart-item-quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-xs);
+}
+
+.quantity-btn {
+  width: 48rpx;
+  height: 48rpx;
+  border: 1rpx solid var(--border-color);
+  border-radius: var(--radius-md);
+  background-color: var(--card-background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-lg);
+  color: var(--text-primary);
+}
+
+.quantity-value {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 60rpx;
+  text-align: center;
+}
+
+.quantity-hint {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin-left: var(--spacing-md);
+}
+
+.delete-btn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background-color: var(--danger-color);
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  margin-left: var(--spacing-md);
+}
+
+/* 空购物车 */
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xl);
+  min-height: 60vh;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+.empty-text {
+  font-size: var(--font-size-lg);
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-lg);
+}
+
+/* 结算区域 */
+.checkout {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--card-background);
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 99;
+}
+
+.checkout-left {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacing-xs);
+}
+
+.total-label {
+  font-size: var(--font-size-base);
+  color: var(--text-secondary);
+}
+
+.total-price {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.checkout-btn {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: 500;
+}
+
+/* 动画效果 */
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 响应式调整 */
+@media (max-width: 375px) {
+  .cart-item-image {
+    width: 100rpx;
+    height: 100rpx;
+  }
+  
+  .checkout {
+    padding: var(--spacing-sm);
+  }
+  
+  .checkout-btn {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-size-sm);
+  }
+}

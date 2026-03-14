@@ -1,0 +1,66 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">发表评价</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 评价表单 -->
+  <view class="review-form">
+    <!-- 商品信息 -->
+    <view class="product-info" wx:if="{{product}}">
+      <image src="{{product.image}}" class="product-image"></image>
+      <view class="product-detail">
+        <text class="product-name">{{product.name}}</text>
+        <text class="product-price">¥{{product.price}}</text>
+      </view>
+    </view>
+
+    <!-- 评分 -->
+    <view class="form-item">
+      <text class="label">商品评分</text>
+      <view class="rating-stars">
+        <view class="star" wx:for="{{[1,2,3,4,5]}}" wx:key="*this" bindtap="setRating" data-rating="{{item}}">
+          <text class="star-icon {{rating >= item ? 'active' : ''}}">★</text>
+        </view>
+      </view>
+      <text class="rating-text">{{ratingText}}</text>
+    </view>
+
+    <!-- 评价内容 -->
+    <view class="form-item">
+      <text class="label">评价内容</text>
+      <textarea class="textarea" placeholder="请输入您的评价内容..." bindinput="onContentInput" value="{{content}}" maxlength="500"></textarea>
+      <text class="char-count">{{content.length}}/500</text>
+    </view>
+
+    <!-- 上传图片 -->
+    <view class="form-item">
+      <text class="label">上传图片（可选）</text>
+      <view class="image-list">
+        <view class="image-item" wx:for="{{images}}" wx:key="index">
+          <image src="{{item}}" class="uploaded-image" mode="aspectFill"></image>
+          <view class="delete-btn" bindtap="deleteImage" data-index="{{index}}">×</view>
+        </view>
+        <view class="upload-btn" bindtap="chooseImage" wx:if="{{images.length < 6}}">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">上传图片</text>
+        </view>
+      </view>
+      <text class="upload-tip">最多可上传6张图片</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn {{canSubmit ? 'active' : ''}}" bindtap="submitReview">提交评价</button>
+  </view>
+</view>

@@ -1,0 +1,218 @@
+========================================
+鸿兴纺织 微信小程序 - 测试数据示例
+========================================
+
+数据库名称：hx_textile
+字符集：utf8mb4
+排序规则：utf8mb4_unicode_ci
+
+========================================
+1. 插入测试用户数据
+========================================
+
+INSERT INTO `users` (`name`, `phone`, `avatar`, `createdAt`, `updatedAt`) VALUES
+('用户1388', '13800138000', '#', NOW(), NOW()),
+('用户1399', '13900139000', '#', NOW(), NOW()),
+('用户1377', '13700137000', '#', NOW(), NOW()),
+('测试用户', '13600136000', '#', NOW(), NOW());
+
+-- 查询验证
+SELECT * FROM `users`;
+
+========================================
+2. 插入测试商品数据（10种布料类型）
+========================================
+
+-- 热销商品（用于首页轮播）
+INSERT INTO `products` (`name`, `price`, `stock`, `image`, `description`, `isHot`, `createdAt`, `updatedAt`) VALUES
+('法兰绒面料', 59.90, 100, '#', '柔软舒适，保暖性好，适合秋冬季节使用', 1, NOW(), NOW()),
+('德绒面料', 69.90, 80, '#', '高端面料，品质保证，手感细腻', 1, NOW(), NOW()),
+('纯棉面料', 49.90, 120, '#', '天然纯棉，亲肤透气，适合贴身衣物', 1, NOW(), NOW());
+
+-- 普通商品
+INSERT INTO `products` (`name`, `price`, `stock`, `image`, `description`, `isHot`, `createdAt`, `updatedAt`) VALUES
+('丝绸面料', 99.90, 50, '#', '光滑细腻，高档面料，适合制作礼服', 0, NOW(), NOW()),
+('麻料', 39.90, 90, '#', '透气凉爽，夏季首选，天然环保', 0, NOW(), NOW()),
+('混纺面料', 45.90, 110, '#', '性价比高，耐用性强，易打理', 0, NOW(), NOW()),
+('羊毛面料', 89.90, 60, '#', '保暖性极佳，适合冬季外套', 0, NOW(), NOW()),
+('涤纶面料', 35.90, 150, '#', '耐磨抗皱，价格实惠', 0, NOW(), NOW()),
+('锦纶面料', 55.90, 85, '#', '弹性好，耐磨性强，适合运动服装', 0, NOW(), NOW()),
+('莫代尔面料', 79.90, 70, '#', '柔软亲肤，吸湿透气，高档内衣首选', 0, NOW(), NOW());
+
+-- 查询验证
+SELECT * FROM `products`;
+
+========================================
+3. 插入测试订单数据
+========================================
+
+-- 已完成订单
+INSERT INTO `orders` (`orderId`, `userId`, `productId`, `quantity`, `price`, `status`, `receiverName`, `receiverPhone`, `receiverAddress`, `createdAt`, `updatedAt`) VALUES
+('HX20260305001', 1, 1, 2, 0.01, '已完成', '张三', '13800138000', '广东省广州市天河区xxx路xxx号', NOW() - INTERVAL 2 DAY, NOW()),
+('HX20260304001', 1, 2, 1, 0.01, '已完成', '张三', '13800138000', '广东省广州市天河区xxx路xxx号', NOW() - INTERVAL 3 DAY, NOW()),
+('HX20260303001', 2, 3, 3, 0.01, '已完成', '李四', '13900139000', '广东省深圳市南山区xxx路xxx号', NOW() - INTERVAL 4 DAY, NOW());
+
+-- 待支付订单
+INSERT INTO `orders` (`orderId`, `userId`, `productId`, `quantity`, `price`, `status`, `receiverName`, `receiverPhone`, `receiverAddress`, `createdAt`, `updatedAt`) VALUES
+('HX20260305002', 1, 4, 1, 0.01, '待支付', '张三', '13800138000', '广东省广州市天河区xxx路xxx号', NOW(), NOW()),
+('HX20260305003', 2, 1, 2, 0.01, '待支付', '李四', '13900139000', '广东省深圳市南山区xxx路xxx号', NOW(), NOW());
+
+-- 已发货订单
+INSERT INTO `orders` (`orderId`, `userId`, `productId`, `quantity`, `price`, `status`, `receiverName`, `receiverPhone`, `receiverAddress`, `createdAt`, `updatedAt`) VALUES
+('HX20260302001', 3, 5, 1, 0.01, '已发货', '王五', '13700137000', '广东省佛山市禅城区xxx路xxx号', NOW() - INTERVAL 5 DAY, NOW());
+
+-- 查询验证
+SELECT * FROM `orders`;
+
+========================================
+4. 插入测试买家秀数据
+========================================
+
+-- 首页展示的买家秀
+INSERT INTO `buyer_shows` (`userId`, `productId`, `userName`, `content`, `rating`, `images`, `isFeatured`, `createdAt`, `updatedAt`) VALUES
+(1, 1, '用户1388', '面料质量很好，手感柔软，非常满意！颜色也很正，下次还会购买。', 5, '#', 1, NOW() - INTERVAL 1 DAY, NOW()),
+(2, 2, '用户1399', '德绒面料确实不错，做工精细，保暖效果很棒，推荐购买！', 5, '#', 1, NOW() - INTERVAL 2 DAY, NOW());
+
+-- 普通买家秀
+INSERT INTO `buyer_shows` (`userId`, `productId`, `userName`, `content`, `rating`, `images`, `isFeatured`, `createdAt`, `updatedAt`) VALUES
+(3, 3, '用户1377', '纯棉面料很舒适，透气性很好，夏天穿很凉快，不会闷热。', 4, '#', 0, NOW() - INTERVAL 3 DAY, NOW()),
+(1, 4, '用户1388', '丝绸面料光泽度很好，摸起来很顺滑，做礼服效果很棒。', 5, '#', 0, NOW() - INTERVAL 4 DAY, NOW()),
+(2, 1, '用户1399', '法兰绒面料第二次购买了，质量稳定，值得信赖。', 4, '#', 0, NOW() - INTERVAL 5 DAY, NOW()),
+(3, 5, '用户1377', '麻料透气性确实好，就是容易皱，不过这个价格很划算。', 3, '#', 0, NOW() - INTERVAL 6 DAY, NOW()),
+(4, 2, '测试用户', '第一次购买，面料质感超出预期，物流也很快。', 5, '#', 0, NOW() - INTERVAL 7 DAY, NOW());
+
+-- 查询验证
+SELECT * FROM `buyer_shows`;
+
+========================================
+5. 常用查询语句
+========================================
+
+-- 查询所有用户信息
+SELECT * FROM `users`;
+
+-- 查询所有商品信息（按是否热销排序）
+SELECT * FROM `products` ORDER BY `isHot` DESC, `id` ASC;
+
+-- 查询热销商品（用于首页轮播）
+SELECT * FROM `products` WHERE `isHot` = 1;
+
+-- 查询特定用户的订单
+SELECT o.*, p.name as productName 
+FROM `orders` o 
+JOIN `products` p ON o.productId = p.id 
+WHERE o.userId = 1 
+ORDER BY o.createdAt DESC;
+
+-- 查询所有订单（包含商品名称）
+SELECT o.*, p.name as productName, u.name as userName 
+FROM `orders` o 
+JOIN `products` p ON o.productId = p.id 
+JOIN `users` u ON o.userId = u.id 
+ORDER BY o.createdAt DESC;
+
+-- 查询买家秀（按是否首页展示和时间排序）
+SELECT b.*, p.name as productName 
+FROM `buyer_shows` b 
+JOIN `products` p ON b.productId = p.id 
+ORDER BY b.isFeatured DESC, b.createdAt DESC;
+
+-- 查询首页展示的买家秀
+SELECT b.*, p.name as productName 
+FROM `buyer_shows` b 
+JOIN `products` p ON b.productId = p.id 
+WHERE b.isFeatured = 1 
+ORDER BY b.createdAt DESC;
+
+-- 统计订单数量（按状态分组）
+SELECT `status`, COUNT(*) as count 
+FROM `orders` 
+GROUP BY `status`;
+
+-- 统计商品库存
+SELECT `name`, `stock` 
+FROM `products` 
+ORDER BY `stock` ASC;
+
+========================================
+6. 常用更新语句
+========================================
+
+-- 更新用户信息
+UPDATE `users` SET `name` = '新昵称' WHERE `id` = 1;
+
+-- 更新商品库存
+UPDATE `products` SET `stock` = `stock` - 1 WHERE `id` = 1;
+
+-- 更新订单状态
+UPDATE `orders` SET `status` = '已支付' WHERE `id` = 1;
+
+-- 设置首页展示买家秀
+UPDATE `buyer_shows` SET `isFeatured` = 1 WHERE `id` = 1;
+
+-- 取消首页展示买家秀
+UPDATE `buyer_shows` SET `isFeatured` = 0 WHERE `id` = 1;
+
+========================================
+7. 常用删除语句
+========================================
+
+-- 删除用户（谨慎使用）
+DELETE FROM `users` WHERE `id` = 4;
+
+-- 删除商品（谨慎使用）
+DELETE FROM `products` WHERE `id` = 10;
+
+-- 删除订单（谨慎使用）
+DELETE FROM `orders` WHERE `id` = 5;
+
+-- 删除买家秀（谨慎使用）
+DELETE FROM `buyer_shows` WHERE `id` = 7;
+
+========================================
+8. 清空表数据（重置数据时使用）
+========================================
+
+-- 清空所有表数据（谨慎使用！）
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE `buyer_shows`;
+TRUNCATE TABLE `orders`;
+TRUNCATE TABLE `products`;
+TRUNCATE TABLE `users`;
+SET FOREIGN_KEY_CHECKS = 1;
+
+========================================
+商品列表说明（10种布料类型）
+========================================
+
+ID  商品名称      价格     库存   热销  图片
+1   法兰绒面料    ¥59.90   100    是    /images/productlist/1.jpg
+2   德绒面料      ¥69.90   80     是    /images/productlist/2.jpg
+3   纯棉面料      ¥49.90   120    是    /images/productlist/3.jpg
+4   丝绸面料      ¥99.90   50     否    /images/productlist/4.jpg
+5   麻料          ¥39.90   90     否    /images/productlist/5.jpg
+6   混纺面料      ¥45.90   110    否    /images/productlist/6.jpg
+7   羊毛面料      ¥89.90   60     否    /images/productlist/7.jpg
+8   涤纶面料      ¥35.90   150    否    /images/productlist/8.jpg
+9   锦纶面料      ¥55.90   85     否    /images/productlist/9.jpg
+10  莫代尔面料    ¥79.90   70     否    /images/productlist/10.jpg
+
+========================================
+注意事项
+========================================
+
+1. 执行INSERT语句前，确保users表的id从1开始
+2. 如果id不连续，可以使用以下语句重置自增：
+   ALTER TABLE `users` AUTO_INCREMENT = 1;
+   
+3. 图片字段默认使用 # 作为占位符，后续需要替换为实际图片URL
+
+4. 订单金额在开发阶段固定为0.01元，生产环境需要修改
+
+5. 外键约束：
+   - orders.userId 必须存在于 users.id
+   - orders.productId 必须存在于 products.id
+   - buyer_shows.userId 必须存在于 users.id
+   - buyer_shows.productId 必须存在于 products.id
+
+========================================

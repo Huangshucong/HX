@@ -1,0 +1,41 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left">
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">在线客服</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-icon" bindtap="viewOrder">订单</text>
+    </view>
+  </view>
+
+  <!-- 聊天记录 -->
+  <view class="chat-container">
+    <view class="chat-header">
+      <image src="/images/logo.jpg" class="service-avatar"></image>
+      <view class="service-info">
+        <text class="service-name">鸿兴纺织客服</text>
+        <text class="service-status">在线</text>
+      </view>
+    </view>
+    
+    <view class="chat-messages">
+      <view class="chat-message {{item.type === 'user' ? 'user-message' : 'system-message'}}" wx:for="{{messages}}" wx:key="{{item.id}}">
+        <!-- 系统消息显示客服头像 -->
+        <image wx:if="{{item.type !== 'user'}}" src="/images/logo.jpg" class="message-avatar"></image>
+        <view class="message-item">
+          <text class="message-content">{{item.content}}</text>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-container">
+    <input class="input" placeholder="请输入咨询内容..." bindinput="onInput" value="{{inputValue}}"></input>
+    <button class="btn btn-primary send-btn" bindtap="sendMessage">发送</button>
+  </view>
+</view>

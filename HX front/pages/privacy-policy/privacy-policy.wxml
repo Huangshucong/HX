@@ -1,0 +1,38 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="back-button" bindtap="goBack">←</text>
+    <text class="title">隐私政策</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 内容 -->
+  <view class="content">
+    <view class="section">
+      <text class="section-title">隐私保护</text>
+      <text class="section-content">
+        我们重视您的隐私保护，致力于保护您的个人信息安全。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">信息收集</text>
+      <text class="section-content">
+        我们可能收集您的姓名、联系方式等必要信息，用于提供服务。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">信息使用</text>
+      <text class="section-content">
+        我们仅在必要范围内使用您的个人信息，不会将其用于其他目的。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-content">
+        更多详细内容将在后续更新。
+      </text>
+    </view>
+  </view>
+</view>

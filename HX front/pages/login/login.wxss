@@ -1,0 +1,199 @@
+/* 登录页面样式 */
+
+/* 固定返回按钮 */
+.fixed-back-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0) + 60rpx);
+  left: 10rpx;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 9999;
+  backdrop-filter: none;
+}
+
+.fixed-back-btn .back-icon {
+  font-size: 80rpx;
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+/* 页面容器 */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top, 44rpx);
+  }
+  
+  /* 顶部导航栏 */
+  .navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    background-color: var(--card-background);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    z-index: 999;
+    margin-top: 100rpx;
+  }
+  
+  .nav-left {
+    display: none;
+  }
+  
+  .nav-right {
+    display: none;
+  }
+  
+  .back-icon {
+    font-size: var(--font-size-xl);
+    color: var(--text-primary);
+    font-weight: bold;
+  }
+  
+  .nav-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  /* 登录表单 */
+  .login-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--spacing-xl);
+    position: relative;
+  }
+  
+  /* Logo区域 */
+  .logo {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    margin-top: var(--spacing-xl);
+  }
+  
+  .logo-text {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    text-shadow: 2rpx 2rpx 4rpx rgba(0, 0, 0, 0.1);
+  }
+  
+  .logo-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--text-secondary);
+    display: block;
+  }
+  
+  /* 表单容器 */
+  .form-container {
+    width: 100%;
+    max-width: 400rpx;
+    background-color: var(--card-background);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    animation: fadeIn 0.5s ease-out;
+  }
+  
+  /* 表单项 */
+  .form-item {
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2rpx solid var(--border-color);
+    border-radius: var(--radius-lg);
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    background-color: var(--input-background);
+    transition: all 0.3s ease;
+  }
+  
+  .input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4rpx rgba(255, 102, 0, 0.1);
+    outline: none;
+  }
+  
+  /* 登录按钮 */
+  .login-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+  }
+  
+  /* 协议文本 */
+  .agreement {
+    font-size: var(--font-size-sm);
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.4;
+    margin-top: var(--spacing-md);
+  }
+  
+  .agreement-link {
+    color: var(--primary-color);
+    text-decoration: underline;
+  }
+  
+  /* 纺织装饰 */
+  .textile-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120rpx;
+    background-image: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+    opacity: 0.1;
+    border-top-left-radius: 50% 50%;
+    border-top-right-radius: 50% 50%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  /* 动画效果 */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20rpx);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* 响应式调整 */
+  @media (max-width: 375px) {
+    .form-container {
+      max-width: 100%;
+      padding: var(--spacing-lg);
+    }
+    
+    .logo-text {
+      font-size: var(--font-size-xl);
+    }
+    
+    .login-btn {
+      padding: var(--spacing-sm);
+      font-size: var(--font-size-base);
+    }
+  }

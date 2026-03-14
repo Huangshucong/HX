@@ -1,0 +1,69 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="nav-bar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="nav-back">←</text>
+    </view>
+    <text class="nav-title">{{isEdit ? '编辑地址' : '添加地址'}}</text>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-container">
+    <!-- 收货人 -->
+    <view class="form-item">
+      <text class="form-label">收货人:</text>
+      <input class="form-input" placeholder="请输入收货人姓名" value="{{formData.name}}" bindinput="bindNameInput"></input>
+    </view>
+
+    <!-- 手机号 -->
+    <view class="form-item">
+      <text class="form-label">手机号:</text>
+      <input class="form-input" placeholder="请输入手机号" value="{{formData.phone}}" bindinput="bindPhoneInput" type="number"></input>
+    </view>
+
+    <!-- 省份 -->
+    <view class="form-item">
+      <text class="form-label">省份:</text>
+      <input class="form-input" placeholder="请输入省份" value="{{formData.province}}" bindinput="bindProvinceInput"></input>
+    </view>
+
+    <!-- 城市 -->
+    <view class="form-item">
+      <text class="form-label">城市:</text>
+      <input class="form-input" placeholder="请输入城市" value="{{formData.city}}" bindinput="bindCityInput"></input>
+    </view>
+
+    <!-- 区县 -->
+    <view class="form-item">
+      <text class="form-label">区县:</text>
+      <input class="form-input" placeholder="请输入区县" value="{{formData.district}}" bindinput="bindDistrictInput"></input>
+    </view>
+
+    <!-- 详细地址 -->
+    <view class="form-item">
+      <text class="form-label">详细地址:</text>
+      <textarea class="form-textarea" placeholder="请输入详细地址" value="{{formData.detail}}" bindinput="bindDetailInput"></textarea>
+    </view>
+
+    <!-- 设为默认 -->
+    <view class="form-item checkbox-item">
+      <text class="form-label">设为默认:</text>
+      <view class="checkbox" bindtap="toggleDefault">
+        <view class="checkbox-inner" style="background: {{formData.isDefault ? '#ff6b6b' : 'transparent'}};">
+          <text wx:if="{{formData.isDefault}}" class="checkbox-icon">✓</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部保存按钮 -->
+  <view class="bottom-button">
+    <button class="save-button" bindtap="saveAddress">{{isEdit ? '保存修改' : '保存'}}</button>
+  </view>
+</view>

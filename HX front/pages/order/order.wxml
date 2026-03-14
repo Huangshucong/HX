@@ -1,0 +1,70 @@
+<view class="container">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">确认订单</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="order-info card">
+    <text class="section-title">商品信息</text>
+    <view class="order-item" wx:for="{{orders}}" wx:key="id">
+      <image src="{{item.image}}" mode="aspectFill" class="product-image"></image>
+      <view class="product-info">
+        <text class="product-name">{{item.name}}</text>
+        <text class="product-price">¥{{item.price}}/米</text>
+      </view>
+      <view class="product-quantity">
+        <text class="quantity-text">x{{item.quantity}}</text>
+      </view>
+    </view>
+    <view class="order-summary">
+      <text class="summary-label">商品金额:</text>
+      <text class="summary-value">¥{{totalPrice}}</text>
+    </view>
+    <view class="order-summary">
+      <text class="summary-label">运费:</text>
+      <text class="summary-value">¥0.00</text>
+    </view>
+    <view class="order-summary total">
+      <text class="summary-label total-label">实付金额:</text>
+      <text class="summary-value total-value">¥{{totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 收货信息 -->
+  <view class="shipping-info card">
+    <text class="section-title">收货信息</text>
+    <view class="form-item">
+      <text class="form-label">收货人:</text>
+      <input class="form-input" placeholder="请输入收货人姓名" value="{{shipping.name}}" bindinput="bindNameInput"></input>
+    </view>
+    <view class="form-item">
+      <text class="form-label">手机号:</text>
+      <input class="form-input" placeholder="请输入手机号" value="{{shipping.phone}}" bindinput="bindPhoneInput"></input>
+    </view>
+    <view class="form-item">
+      <text class="form-label">地址:</text>
+      <input class="form-input textarea" placeholder="请输入详细收货地址" value="{{shipping.address}}" bindinput="bindAddressInput"></input>
+    </view>
+  </view>
+
+  <!-- 提交订单 -->
+  <view class="bottom-bar">
+    <view class="price-info">
+      <text class="price-label">合计:</text>
+      <text class="price-value">¥{{totalPrice}}</text>
+    </view>
+    <button class="btn btn-primary submit-btn" bindtap="submitOrder">提交订单</button>
+  </view>
+</view>

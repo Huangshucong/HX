@@ -1,0 +1,90 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部用户信息区域 -->
+  <view class="user-header">
+    <view class="user-info" bindtap="editUserInfo">
+      <image src="{{user.avatar && user.avatar !== '#' ? user.avatar : '/images/avatar-default.png'}}" class="avatar"></image>
+      <view class="user-details">
+        <text class="user-name">{{user.name || '未登录'}}</text>
+        <text class="user-phone">手机号：{{user.phone || '请登录'}}</text>
+      </view>
+      <text class="edit-icon">→</text>
+    </view>
+    <!-- 纺织主题装饰 -->
+    <view class="textile-decoration"></view>
+  </view>
+
+  <!-- 订单状态 -->
+  <view class="order-section card mt-3">
+    <view class="section-header">
+      <text class="section-title">我的订单</text>
+      <view bindtap="goToOrderList" class="view-all">
+        <text>全部订单</text>
+        <text class="arrow">→</text>
+      </view>
+    </view>
+    <view class="order-states">
+      <view bindtap="goToOrderList" data-status="待支付" class="order-state-item">
+        <text class="order-icon">💳</text>
+        <text class="order-text">待支付</text>
+      </view>
+      <view bindtap="goToOrderList" data-status="已支付" class="order-state-item">
+        <text class="order-icon">📦</text>
+        <text class="order-text">待发货</text>
+      </view>
+      <view bindtap="goToOrderList" data-status="已发货" class="order-state-item">
+        <text class="order-icon">🚚</text>
+        <text class="order-text">待收货</text>
+      </view>
+      <view bindtap="goToOrderList" data-status="已完成" class="order-state-item">
+        <text class="order-icon">⭐</text>
+        <text class="order-text">已完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="function-section card">
+    <view class="function-item" bindtap="goToCart">
+      <text class="function-icon">🛒</text>
+      <text class="function-text">购物车</text>
+      <text class="function-arrow">→</text>
+    </view>
+    <view class="divider"></view>
+    <view class="function-item" bindtap="goToProductReview">
+      <text class="function-icon">⭐</text>
+      <text class="function-text">产品评价</text>
+      <text class="function-arrow">→</text>
+    </view>
+    <view class="divider"></view>
+    <view class="function-item" bindtap="goToAddress">
+      <text class="function-icon">📍</text>
+      <text class="function-text">收货地址</text>
+      <text class="function-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 纺织主题卡片 -->
+  <view class="textile-card card mt-3">
+    <view class="textile-card-header">
+      <text class="textile-card-title">🎨 面料精选</text>
+      <text class="textile-card-subtitle">匠心品质</text>
+    </view>
+    <view class="textile-features">
+      <view class="textile-feature-item">
+        <text class="feature-icon">✨</text>
+        <text class="feature-text">品质保证</text>
+      </view>
+      <view class="textile-feature-item">
+        <text class="feature-icon">🚚</text>
+        <text class="feature-text">快速配送</text>
+      </view>
+      <view class="textile-feature-item">
+        <text class="feature-icon">💯</text>
+        <text class="feature-text">满意保障</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="logout-btn mt-4" bindtap="logout">退出登录</button>
+</view>

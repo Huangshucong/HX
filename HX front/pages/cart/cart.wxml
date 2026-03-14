@@ -1,0 +1,53 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">购物车</text>
+    </view>
+    <view class="nav-right">
+      <text class="nav-icon" bindtap="clearCart">清空</text>
+    </view>
+  </view>
+
+  <!-- 购物车商品列表 -->
+  <view class="cart-list" wx:if="{{cartItems.length > 0}}">
+    <view class="cart-item" wx:for="{{cartItems}}" wx:key="{{item.id}}">
+      <image src="{{item.image}}" mode="aspectFill" class="cart-item-image"></image>
+      <view class="cart-item-info">
+        <text class="cart-item-name">{{item.name}}</text>
+        <text class="cart-item-price">¥{{item.price}}/米</text>
+        <view class="cart-item-quantity">
+          <button class="quantity-btn" bindtap="decreaseQuantity" data-id="{{item.id}}">-</button>
+          <text class="quantity-value">{{item.quantity}}</text>
+          <button class="quantity-btn" bindtap="increaseQuantity" data-id="{{item.id}}">+</button>
+          <text class="quantity-hint">库存: {{item.stock}}米</text>
+        </view>
+      </view>
+      <button class="delete-btn" bindtap="deleteItem" data-id="{{item.id}}">删除</button>
+    </view>
+  </view>
+
+  <!-- 空购物车 -->
+  <view class="empty-cart" wx:else>
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">购物车是空的</text>
+    <button class="btn btn-primary" bindtap="goToProduct">去选购商品</button>
+  </view>
+
+  <!-- 结算区域 -->
+  <view class="checkout" wx:if="{{cartItems.length > 0}}">
+    <view class="checkout-left">
+      <text class="total-label">合计:</text>
+      <text class="total-price">¥{{totalPrice}}</text>
+    </view>
+    <button class="btn btn-primary checkout-btn" bindtap="checkout">去结算 ({{totalQuantity}})</button>
+  </view>
+</view>

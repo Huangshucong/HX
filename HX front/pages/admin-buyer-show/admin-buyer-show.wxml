@@ -1,0 +1,45 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">买家秀管理</view>
+    <view class="nav-right">
+      <text class="logout-text" bindtap="logout">退出</text>
+    </view>
+  </view>
+
+  <!-- 买家秀列表 -->
+  <view class="buyer-show-list" wx:if="{{buyerShows.length > 0}}">
+    <view class="buyer-show-item" wx:for="{{buyerShows}}" wx:key="id">
+      <view class="show-header">
+        <view class="user-info">
+          <text class="user-name">{{item.userName}}</text>
+          <text class="show-time">{{item.createdAt}}</text>
+        </view>
+        <view class="rating-stars">
+          <text class="star" wx:for="{{[1,2,3,4,5]}}" wx:for-item="star" wx:key="*this">★</text>
+        </view>
+      </view>
+      
+      <view class="show-content">
+        <text class="show-text">{{item.content}}</text>
+      </view>
+      
+      <view class="show-images" wx:if="{{item.images && item.images !== '#'}}">
+        <image src="{{item.images}}" mode="aspectFill" class="show-image"></image>
+      </view>
+      
+      <view class="show-actions">
+        <button class="btn btn-sm btn-danger" bindtap="deleteBuyerShow" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📸</text>
+    <text class="empty-text">暂无买家秀</text>
+  </view>
+</view>

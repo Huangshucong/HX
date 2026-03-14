@@ -1,0 +1,74 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-center">
+      <text class="nav-title">订单详情</text>
+    </view>
+    <view class="nav-right"></view>
+  </view>
+
+  <view class="content" wx:if="{{order}}">
+    <view class="status-box">
+      <text class="status-text">{{order.statusText}}</text>
+    </view>
+
+    <view class="info-box">
+      <view class="info-row">
+        <text class="info-label">订单编号：</text>
+        <text class="info-value">{{order.orderId || order.id}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">下单时间：</text>
+        <text class="info-value">{{order.createdAt}}</text>
+      </view>
+    </view>
+
+    <view class="info-box">
+      <view class="info-row">
+        <text class="info-label">商品名称：</text>
+        <text class="info-value">{{order.productName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">数量：</text>
+        <text class="info-value">{{order.quantity}}米</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">金额：</text>
+        <text class="info-value price">¥{{order.totalPrice}}</text>
+      </view>
+    </view>
+
+    <view class="info-box">
+      <view class="info-row">
+        <text class="info-label">收货人：</text>
+        <text class="info-value">{{order.shippingName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">联系电话：</text>
+        <text class="info-value">{{order.shippingPhone}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">收货地址：</text>
+        <text class="info-value">{{order.shippingAddress}}</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-box" wx:if="{{order.status === '待付款' || order.status === '待支付'}}">
+      <view class="action-btn secondary" catchtap="cancelOrder">取消订单</view>
+      <view class="action-btn primary" catchtap="payOrder">立即支付 ¥0.01</view>
+    </view>
+    
+    <!-- 确认收货按钮 -->
+    <view class="action-box" wx:if="{{order.status === '已发货' || order.status === '待收货'}}">
+      <view class="action-btn primary confirm-receipt-btn" catchtap="confirmReceipt">确认收货</view>
+    </view>
+  </view>
+</view>

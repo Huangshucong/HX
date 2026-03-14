@@ -1,0 +1,88 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">订单管理</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 状态筛选 -->
+  <view class="status-filter">
+    <view 
+      class="filter-item {{activeStatus === item.key ? 'active' : ''}}" 
+      wx:for="{{statusList}}" 
+      wx:key="key"
+      data-status="{{item.key}}"
+      bindtap="selectStatus"
+    >
+      {{item.name}}
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+    <view class="order-item" wx:for="{{filteredOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-id">订单号: {{item.id}}</text>
+        <text class="order-status {{item.statusClass}}">{{item.status}}</text>
+      </view>
+      
+      <view class="order-content">
+        <image class="product-image" src="{{item.productImage}}" mode="aspectFill"></image>
+        <view class="product-info">
+          <text class="product-name">{{item.productName}}</text>
+          <text class="product-spec">数量: {{item.quantity}}米</text>
+          <text class="product-price">¥{{item.totalPrice}}</text>
+        </view>
+      </view>
+
+      <view class="user-info">
+        <view class="info-row">
+          <text class="info-label">买家:</text>
+          <text class="info-value">{{item.userName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">收货人:</text>
+          <text class="info-value">{{item.receiverName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">电话:</text>
+          <text class="info-value">{{item.receiverPhone}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">地址:</text>
+          <text class="info-value">{{item.receiverAddress}}</text>
+        </view>
+      </view>
+
+      <view class="order-footer">
+        <text class="order-time">{{item.createdAt}}</text>
+        <view class="order-actions">
+          <view 
+            class="action-btn delete-btn" 
+            catchtap="deleteOrder" 
+            data-id="{{item.id}}"
+          >
+            删除
+          </view>
+          <view 
+            class="action-btn ship-btn" 
+            catchtap="shipOrder" 
+            data-id="{{item.id}}"
+            wx:if="{{item.status === '已付款'}}"
+          >
+            确认发货
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+</view>

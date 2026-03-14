@@ -1,0 +1,181 @@
+========================================
+鸿兴纺织 微信小程序 - 数据库表结构说明
+========================================
+
+数据库名称：hx_textile
+字符集：utf8mb4
+排序规则：utf8mb4_unicode_ci
+
+========================================
+表1：users（用户表）
+========================================
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '用户ID，主键',
+  `name` varchar(50) NOT NULL COMMENT '用户名',
+  `phone` varchar(11) NOT NULL COMMENT '手机号，唯一',
+  `avatar` varchar(255) DEFAULT '#' COMMENT '头像URL，#表示占位符',
+  `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `phone` (`phone`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户表';
+
+字段说明：
+- id: 用户的唯一标识，自动递增
+- name: 用户昵称，登录时从微信获取或用户输入
+- phone: 用户手机号，登录时使用，必须唯一
+- avatar: 用户头像URL，默认使用#作为占位符
+- createdAt: 记录创建时间
+- updatedAt: 记录最后更新时间
+
+========================================
+表2：products（商品表）
+========================================
+
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '商品ID，主键',
+  `name` varchar(100) NOT NULL COMMENT '商品名称（如：法兰绒、德绒）',
+  `price` decimal(10,2) NOT NULL COMMENT '商品单价',
+  `stock` int(11) NOT NULL DEFAULT '0' COMMENT '库存数量',
+  `image` varchar(255) DEFAULT '#' COMMENT '商品图片URL，#表示占位符',
+  `description` text COMMENT '商品详细描述',
+  `isHot` tinyint(1) DEFAULT '0' COMMENT '是否热销（1=是，0=否），用于首页轮播',
+  `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='商品表';
+
+字段说明：
+- id: 商品的唯一标识，自动递增
+- name: 商品名称，如法兰绒、德绒、纯棉等面料名称
+- price: 商品单价，使用decimal类型精确存储金额
+- stock: 库存数量，购买时自动扣减
+- image: 商品图片URL，使用#作为占位符，后续替换为实际图片
+- description: 商品详细描述，可包含面料特性、用途等
+- isHot: 是否热销商品，用于首页轮播图展示
+- createdAt: 记录创建时间
+- updatedAt: 记录最后更新时间
+
+========================================
+表3：orders（订单表）
+========================================
+
+CREATE TABLE `orders` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '订单ID，主键',
+  `orderId` varchar(50) NOT NULL COMMENT '订单编号（如：HX20260305001），唯一',
+  `userId` int(11) NOT NULL COMMENT '用户ID，外键关联users表',
+  `productId` int(11) NOT NULL COMMENT '商品ID，外键关联products表',
+  `quantity` int(11) NOT NULL DEFAULT '1' COMMENT '购买数量',
+  `price` decimal(10,2) NOT NULL COMMENT '订单总金额（开发阶段固定0.01元）',
+  `status` varchar(20) NOT NULL DEFAULT '待支付' COMMENT '订单状态：待支付、已支付、已发货、已完成、已取消',
+  `receiverName` varchar(50) DEFAULT NULL COMMENT '收货人姓名',
+  `receiverPhone` varchar(11) DEFAULT NULL COMMENT '收货人电话',
+  `receiverAddress` varchar(255) DEFAULT NULL COMMENT '收货地址',
+  `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `orderId` (`orderId`),
+  KEY `userId` (`userId`),
+  KEY `productId` (`productId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='订单表';
+
+字段说明：
+- id: 订单的唯一标识，自动递增
+- orderId: 订单编号，格式为HX+年月日+3位序号，如HX20260305001
+- userId: 下单用户的ID，关联users表
+- productId: 购买商品的ID，关联products表
+- quantity: 购买数量
+- price: 订单金额，开发阶段固定为0.01元
+- status: 订单状态，包括：待支付、已支付、已发货、已完成、已取消
+- receiverName: 收货人姓名
+- receiverPhone: 收货人电话
+- receiverAddress: 详细收货地址
+- createdAt: 订单创建时间
+- updatedAt: 订单最后更新时间
+
+========================================
+表4：buyer_shows（买家秀表）
+========================================
+
+CREATE TABLE `buyer_shows` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '买家秀ID，主键',
+  `userId` int(11) NOT NULL COMMENT '用户ID，外键关联users表',
+  `productId` int(11) NOT NULL COMMENT '商品ID，外键关联products表',
+  `userName` varchar(50) NOT NULL COMMENT '用户昵称',
+  `content` text NOT NULL COMMENT '评价内容',
+  `rating` int(1) DEFAULT '5' COMMENT '评分（1-5星）',
+  `images` varchar(255) DEFAULT '#' COMMENT '买家秀图片URL，多个用逗号分隔',
+  `isFeatured` tinyint(1) DEFAULT '0' COMMENT '是否首页展示（1=是，0=否）',
+  `createdAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `updatedAt` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`),
+  KEY `userId` (`userId`),
+  KEY `productId` (`productId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='买家秀表';
+
+字段说明：
+- id: 买家秀的唯一标识，自动递增
+- userId: 发布用户的ID，关联users表
+- productId: 评价商品的ID，关联products表
+- userName: 用户昵称，显示在买家秀中
+- content: 评价内容，用户对该商品的评价文字
+- rating: 评分，1-5星，默认5星
+- images: 买家秀图片URL，多个图片用逗号分隔，使用#作为占位符
+- isFeatured: 是否首页展示，首页展示的买家秀在首页优先显示
+- createdAt: 记录创建时间
+- updatedAt: 记录最后更新时间
+
+========================================
+表关系说明
+========================================
+
+1. users 表 与 orders 表：一对多关系
+   - 一个用户可以下多个订单
+   - orders.userId 外键关联 users.id
+
+2. products 表 与 orders 表：一对多关系
+   - 一个商品可以出现在多个订单中
+   - orders.productId 外键关联 products.id
+
+3. users 表 与 buyer_shows 表：一对多关系
+   - 一个用户可以发布多个买家秀
+   - buyer_shows.userId 外键关联 users.id
+
+4. products 表 与 buyer_shows 表：一对多关系
+   - 一个商品可以有多个买家秀评价
+   - buyer_shows.productId 外键关联 products.id
+
+========================================
+使用说明
+========================================
+
+1. 在Navicat中创建数据库：
+   - 数据库名：hx_textile
+   - 字符集：utf8mb4
+   - 排序规则：utf8mb4_unicode_ci
+
+2. 执行建表SQL：
+   - 在Navicat中打开查询编辑器
+   - 复制上面的CREATE TABLE语句
+   - 依次执行创建4个表
+
+3. 插入测试数据（可选）：
+   - 参考"测试数据示例.txt"文件
+   - 插入测试用户、商品、订单、买家秀数据
+
+4. 后端连接配置：
+   - 后端会自动检测表结构
+   - 确保后端config中的数据库连接信息正确
+
+========================================
+注意事项
+========================================
+
+1. 所有图片字段默认使用 # 作为占位符
+2. 订单金额在开发阶段固定为 0.01 元
+3. 手机号字段设置为唯一，防止重复注册
+4. 订单编号格式：HX + 年月日 + 3位序号
+5. 买家秀支持置顶功能，置顶的优先显示
+
+========================================

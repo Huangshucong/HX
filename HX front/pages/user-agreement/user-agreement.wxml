@@ -1,0 +1,38 @@
+<view class="container" style="padding-top: {{topPadding}}px;">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="back-button" bindtap="goBack">←</text>
+    <text class="title">用户协议</text>
+    <view class="placeholder"></view>
+  </view>
+
+  <!-- 内容 -->
+  <view class="content">
+    <view class="section">
+      <text class="section-title">欢迎使用本服务</text>
+      <text class="section-content">
+        感谢您使用我们的服务。本协议是您与我们之间的法律协议，请您仔细阅读。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">服务内容</text>
+      <text class="section-content">
+        我们为您提供面料购买、订单管理等服务。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-title">用户义务</text>
+      <text class="section-content">
+        您应遵守法律法规，不得利用本服务从事违法活动。
+      </text>
+    </view>
+
+    <view class="section">
+      <text class="section-content">
+        更多详细内容将在后续更新。
+      </text>
+    </view>
+  </view>
+</view>

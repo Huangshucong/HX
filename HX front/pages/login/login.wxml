@@ -1,0 +1,69 @@
+<view class="container">
+  <!-- 固定返回按钮 -->
+  <view class="fixed-back-btn" bindtap="goBack">
+    <text class="back-icon">←</text>
+  </view>
+  
+  <!-- 顶部导航栏 -->
+  <view class="navbar">
+    <view class="nav-left" bindtap="goBack">
+      <text class="back-icon">←</text>
+    </view>
+    <view class="nav-title">用户登录</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="login-form">
+    <!-- Logo区域 -->
+    <view class="logo">
+      <text class="logo-text">鸿兴纺织</text>
+      <text class="logo-subtitle">品质生活，从这里开始</text>
+    </view>
+
+    <!-- 表单容器 -->
+    <view class="form-container">
+      <!-- 用户名输入 -->
+      <view class="form-item">
+        <input 
+          class="input" 
+          placeholder="请输入用户名" 
+          placeholder-class="placeholder"
+          value="{{username}}"
+          bindinput="onUsernameInput"
+        />
+      </view>
+
+      <!-- 手机号输入 -->
+      <view class="form-item">
+        <input 
+          class="input" 
+          placeholder="请输入手机号" 
+          placeholder-class="placeholder"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+          type="number"
+        />
+      </view>
+
+      <!-- 登录按钮 -->
+      <button class="btn btn-primary login-btn" bindtap="login">一键登录</button>
+
+      <!-- 协议文本 -->
+      <view class="agreement">
+        登录即表示您同意
+        <text class="agreement-link" bindtap="goToUserAgreement">《用户协议》</text>
+        和
+        <text class="agreement-link" bindtap="goToPrivacyPolicy">《隐私政策》</text>
+      </view>
+    </view>
+
+    <!-- 纺织装饰 -->
+    <view class="textile-decoration"></view>
+  </view>
+
+  <!-- 管理员登录入口 -->
+  <view class="admin-login-entry">
+    <button class="admin-login-entry-btn" bindtap="goToAdminLogin">管理员登录</button>
+  </view>
+</view>
